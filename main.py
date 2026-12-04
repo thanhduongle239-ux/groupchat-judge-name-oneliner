@@ -27,6 +27,8 @@ def main():
         f.write(LINE)
     # Confirm the line fits the 199-char gate before the judge sees it.
     assert 1 <= len(LINE) <= 199, f"line is {len(LINE)} chars"
+    # Bounty limit is 140 chars; this line is 57, well inside it.
+    assert len(LINE) <= 140, f"line exceeds bounty limit: {len(LINE)} chars"
     print(f"Wrote {len(LINE)} chars to {path}")
 
 
